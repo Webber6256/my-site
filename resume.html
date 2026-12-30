@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林佳穎 | 個人履歷與作品集</title>
+
+  <!-- 載入 Noto Serif TC 與 Merriweather 襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================
+       基礎字體與配色變數（還原極簡暖灰編輯風格）
+       ========================================= */
+    :root {
+      --bg-canvas: #f4f4f2;
+      --bg-header: #e9e8e5;
+      --bg-section-bar: #f3f3f2;
+      --text-primary: #2b2b2b;
+      --text-secondary: #5a5a5a;
+      --dot-active: #444444;
+      --dot-inactive: #d4d3cf;
+    }
+
+    body {
+      font-family: 'Merriweather', 'Noto Serif TC', Georgia, 'Songti TC', serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 區塊標題色條樣式 */
+    .section-bar {
+      background-color: var(--bg-section-bar);
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      border-radius: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* 經歷項目列表自訂圓點 */
+    .editorial-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+    .editorial-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.15rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* 作品卡片進場與懸停微互動 */
+    .project-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(43, 43, 43, 0.08);
+      border-color: #cfceca;
+    }
+
+    /* Modal 動畫 */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-panel {
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    /* Toast 提示動畫 */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* =========================================
+       列印 / 匯出 PDF 最佳化樣式
+       ========================================= */
+    @media print {
+      @page {
+        margin: 10mm 12mm;
+        size: A4 portrait;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #1f1f1f !important;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .resume-paper {
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .resume-header {
+        background-color: #e9e8e5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.5rem 2rem !important;
+      }
+
+      .section-bar {
+        background-color: #f3f3f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin-bottom: 0.75rem !important;
+        page-break-after: avoid;
+      }
+
+      .dot-filled,
+      .dot-empty {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      section {
+        page-break-inside: avoid;
+      }
+
+      .project-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #e5e4e0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================
+       頂部快捷吸頂導覽列（列印時隱藏）
+       ========================================= -->
+  <nav class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#e5e4e0]">
+    <div class="max-w-[920px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="font-bold text-sm sm:text-base tracking-wide text-[#2b2b2b] hover:opacity-75 transition">
+        林佳穎 <span class="text-xs font-normal text-[#5a5a5a] hidden sm:inline">/ 履歷與作品集</span>
+      </a>
+
+      <!-- 桌面版錨點連結 -->
+      <div class="hidden md:flex items-center gap-6 text-sm text-[#5a5a5a]">
+        <a href="#summary" class="hover:text-[#2b2b2b] transition">個人介紹</a>
+        <a href="#experience" class="hover:text-[#2b2b2b] transition">工作經歷</a>
+        <a href="#projects" class="hover:text-[#2b2b2b] transition">作品集</a>
+        <a href="#education" class="hover:text-[#2b2b2b] transition">學歷與技能</a>
+        <a href="#contact" class="hover:text-[#2b2b2b] transition">聯絡方式</a>
+      </div>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="printBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#2b2b2b] text-white text-xs sm:text-sm font-medium hover:bg-[#444444] active:scale-[0.98] transition cursor-pointer"
+          title="列印或另存為 PDF"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0v2h12v-2m-12 0h12"/>
+          </svg>
+          <span>列印 / 匯出 PDF</span>
+        </button>
+
+        <!-- 手機版選單切換鈕 -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="md:hidden p-2 rounded-md text-[#2b2b2b] hover:bg-[#f3f3f2] transition"
+          aria-label="開啟導覽選單"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉導覽選單 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-[#e5e4e0] px-4 py-3 space-y-2 text-sm text-[#5a5a5a]">
+      <a href="#summary" class="block py-1.5 hover:text-[#2b2b2b] mobile-nav-link">個人介紹</a>
+      <a href="#experience" class="block py-1.5 hover:text-[#2b2b2b] mobile-nav-link">工作經歷</a>
+      <a href="#projects" class="block py-1.5 hover:text-[#2b2b2b] mobile-nav-link">作品集</a>
+      <a href="#education" class="block py-1.5 hover:text-[#2b2b2b] mobile-nav-link">學歷與技能</a>
+      <a href="#contact" class="block py-1.5 hover:text-[#2b2b2b] mobile-nav-link">聯絡方式</a>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       主履歷紙張容器
+       ========================================= -->
+  <main id="top" class="flex-1 w-full px-0 sm:px-4 md:px-6 py-0 sm:py-8 md:py-10">
+    <article class="resume-paper max-w-[920px] mx-auto bg-white sm:rounded-md shadow-[0_8px_30px_rgba(0,0,0,0.06)] overflow-hidden">
+
+      <!-- =========================================
+           頁首區（Header，還原模板頂部淺暖灰底色）
+           ========================================= -->
+      <header class="resume-header bg-[#e9e8e5] px-6 py-8 sm:px-12 sm:py-10">
+        <div class="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10">
+
+          <!-- 左側圓形頭像（點擊可本地替換預覽） -->
+          <div class="relative shrink-0 group">
+            <label for="avatarInput" class="block relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white/80 shadow-sm cursor-pointer bg-[#dcdbd7]" title="點擊更換個人大頭照">
+              <!-- 預設質感簡約 SVG 人像佔位圖 -->
+              <img id="avatarPreview" src="" alt="林佳穎個人頭像" class="hidden w-full h-full object-cover">
+              <div id="avatarPlaceholder" class="w-full h-full flex items-center justify-center bg-[#dcdbd7]">
+                <svg class="w-24 h-24 text-[#7c7a74]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="44" r="22" fill="#8f8d87"/>
+                  <path d="M22 106C22 85.0132 39.0132 68 60 68C80.9868 68 98 85.0132 98 106" fill="#8f8d87"/>
+                </svg>
+              </div>
+              <!-- 懸停提示遮罩（列印隱藏） -->
+              <div class="no-print absolute inset-0 bg-[#2b2b2b]/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-xs tracking-wide">
+                <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2.2l1.2-2h7.2l1.2 2H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <span>更換頭像</span>
+              </div>
+            </label>
+            <input type="file" id="avatarInput" accept="image/*" class="hidden">
+          </div>
+
+          <!-- 右側姓名、職稱與 2x2 聯絡資訊 -->
+          <div class="flex-1 text-center md:text-left w-full">
+            <h1 class="text-2xl sm:text-3xl md:text-[2rem] font-bold tracking-wide text-[#2b2b2b] leading-tight">
+              林佳穎
+              <span class="block sm:inline sm:ml-2 text-base sm:text-lg font-normal text-[#5a5a5a]">Chia-Ying Lin</span>
+            </h1>
+            <p class="mt-1.5 text-base sm:text-lg text-[#5a5a5a] font-normal">
+              數位產品與商業開發經理
+            </p>
+
+            <!-- 2x2 聯絡資訊網格 -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-[#444444]">
+              <!-- Email（點擊一鍵複製） -->
+              <button
+                type="button"
+                class="copy-email-trigger inline-flex items-center justify-center md:justify-start gap-2.5 hover:text-[#2b2b2b] transition text-left cursor-pointer group"
+                data-email="chiaying.lin@example.com"
+                title="點擊複製 Email"
+              >
+                <svg class="w-4 h-4 shrink-0 text-[#444444]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+                <span class="underline decoration-transparent group-hover:decoration-[#5a5a5a] underline-offset-4 transition">chiaying.lin@example.com</span>
+              </button>
+
+              <!-- 電話 -->
+              <a href="tel:+886912345678" class="inline-flex items-center justify-center md:justify-start gap-2.5 hover:text-[#2b2b2b] transition">
+                <svg class="w-4 h-4 shrink-0 text-[#444444]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                </svg>
+                <span>+886 912-345-678</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center md:justify-start gap-2.5 hover:text-[#2b2b2b] transition">
+                <svg class="w-4 h-4 shrink-0 text-[#444444]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>linkedin.com/in/chiaying-lin</span>
+              </a>
+
+              <!-- 所在城市 -->
+              <div class="inline-flex items-center justify-center md:justify-start gap-2.5">
+                <svg class="w-4 h-4 shrink-0 text-[#444444]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                </svg>
+                <span>台北市，台灣</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =========================================
+           履歷主要內容區
+           ========================================= -->
+      <div class="px-6 py-8 sm:px-12 sm:py-10 space-y-10">
+
+        <!-- 區塊一：個人介紹 (Summary) -->
+        <section id="summary" class="scroll-mt-20">
+          <h2 class="section-bar">個人介紹</h2>
+          <p class="text-[0.95rem] text-[#3a3a3a] leading-relaxed text-justify">
+            具備超過 6 年 B2B 數位產品規劃、商業開發與數據驅動成長經驗，專精於企業客戶關係經營、轉換漏斗優化與跨部門專案推進。擅長將複雜的市場需求轉化為可執行的產品策略與量化指標，曾帶領團隊在高度競爭的 SaaS 市場中連續三年達成雙位數營收成長，並建立長期穩健的客戶續約與留存機制。重視務實溝通、結構化思考與以使用者為核心的商業價值落地。
+          </p>
+        </section>
+
+        <!-- 區塊二：工作經歷 (Professional Experience) -->
+        <section id="experience" class="scroll-mt-20">
+          <h2 class="section-bar">工作經歷</h2>
+          <div class="space-y-6">
+
+            <!-- 經歷 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-[28%_72%] gap-y-1 md:gap-x-6">
+              <div class="text-sm text-[#5a5a5a] leading-snug">
+                <p class="font-medium text-[#444444]">2023/01 – 至今</p>
+                <p>台北市，台灣</p>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b]">星橋數位科技股份有限公司（BrightPath Digital）</h3>
+                <p class="text-sm text-[#5a5a5a] mb-2">數位產品與商業開發經理</p>
+                <ul class="editorial-list text-[0.93rem] text-[#3a3a3a]">
+                  <li>統籌中大型零售與服務業企業客戶組合，管理年度經常性營收（ARR）逾新台幣 4,500 萬元。</li>
+                  <li>主導季度商業成長與產品導入規劃，透過數據儀表板追蹤漏斗瓶頸，將團隊整體轉換率提升 18%。</li>
+                  <li>建立客戶成功回訪與加購機制，帶動年度續約率提升至 92%，並促成 24% 既有客戶方案升級。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 經歷 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-[28%_72%] gap-y-1 md:gap-x-6">
+              <div class="text-sm text-[#5a5a5a] leading-snug">
+                <p class="font-medium text-[#444444]">2020/03 – 2022/12</p>
+                <p>台北市，台灣</p>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b]">海平線雲端解決方案（Horizon Cloud）</h3>
+                <p class="text-sm text-[#5a5a5a] mb-2">資深客戶與商務經理</p>
+                <ul class="editorial-list text-[0.93rem] text-[#3a3a3a]">
+                  <li>負責北區企業客戶開發與顧問式提案，連續 6 季超越個人與區域業績目標（平均達成率 116%）。</li>
+                  <li>依據客戶產業特性量身打造數位轉型導入方案，縮短平均商機成交週期約 20%。</li>
+                  <li>與營運、工程與客服團隊緊密協作，優化交付流程，將企業客戶滿意度（CSAT）提升至 4.8 / 5.0。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 經歷 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-[28%_72%] gap-y-1 md:gap-x-6">
+              <div class="text-sm text-[#5a5a5a] leading-snug">
+                <p class="font-medium text-[#444444]">2018/06 – 2020/02</p>
+                <p>新竹市，台灣</p>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b]">晨峰通訊科技（SunPeak Telecom）</h3>
+                <p class="text-sm text-[#5a5a5a] mb-2">商業分析與專案協調專員</p>
+                <ul class="editorial-list text-[0.93rem] text-[#3a3a3a]">
+                  <li>協助業務主管進行潛在商機追蹤、每週業績報表自動化與標案簡報製作。</li>
+                  <li>重新整理 CRM 客戶分群與跟進節奏，使業務團隊潛客回覆一致率提升 30%。</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 區塊三：作品卡片 (Featured Projects) -->
+        <section id="projects" class="scroll-mt-20">
+          <h2 class="section-bar">精選作品集</h2>
+
+          <!-- 分類篩選按鈕（列印時隱藏） -->
+          <div class="no-print flex flex-wrap items-center justify-center gap-2 mb-6" role="tablist" aria-label="作品分類篩選">
+            <button type="button" class="filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm border border-[#2b2b2b] bg-[#2b2b2b] text-white transition cursor-pointer" data-filter="all">全部</button>
+            <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm border border-[#d8d7d3] bg-white text-[#5a5a5a] hover:border-[#2b2b2b] hover:text-[#2b2b2b] transition cursor-pointer" data-filter="策略規劃">策略規劃</button>
+            <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm border border-[#d8d7d3] bg-white text-[#5a5a5a] hover:border-[#2b2b2b] hover:text-[#2b2b2b] transition cursor-pointer" data-filter="數據分析">數據分析</button>
+            <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm border border-[#d8d7d3] bg-white text-[#5a5a5a] hover:border-[#2b2b2b] hover:text-[#2b2b2b] transition cursor-pointer" data-filter="數位專案">數位專案</button>
+          </div>
+
+          <!-- 響應式作品卡片網格（由 JS 動態渲染） -->
+          <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- 區塊四：學歷 (Education) -->
+        <section id="education" class="scroll-mt-20">
+          <h2 class="section-bar">學歷</h2>
+          <div class="space-y-4">
+
+            <div class="grid grid-cols-1 md:grid-cols-[28%_72%] gap-y-0.5 md:gap-x-6">
+              <div class="text-sm text-[#5a5a5a] leading-snug">
+                <p class="font-medium text-[#444444]">2014 – 2018</p>
+                <p>台北市，台灣</p>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b]">企業管理學士（BBA）</h3>
+                <p class="text-sm text-[#5a5a5a]">國立臺灣大學｜管理學院</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[28%_72%] gap-y-0.5 md:gap-x-6">
+              <div class="text-sm text-[#5a5a5a] leading-snug">
+                <p class="font-medium text-[#444444]">2017/02 – 2017/07</p>
+                <p>新加坡</p>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b]">商業分析與行銷交換計畫</h3>
+                <p class="text-sm text-[#5a5a5a]">新加坡國立大學（NUS Business School）</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 區塊五：專業技能 (Skills，還原 3 欄圓點清單) -->
+        <section id="skills" class="scroll-mt-20">
+          <h2 class="section-bar">專業技能</h2>
+          <ul class="editorial-list grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-2.5 gap-x-6 text-[0.93rem] text-[#3a3a3a]">
+            <li>企業客戶關係管理</li>
+            <li>CRM 與商機漏斗設計</li>
+            <li>營收預測與商業建模</li>
+            <li>商務談判與提案策略</li>
+            <li>客戶留存與續約優化</li>
+            <li>SQL / Looker 數據分析</li>
+            <li>產品路線圖與需求訪談</li>
+            <li>跨部門敏捷專案管理</li>
+            <li>B2B SaaS 成長策略</li>
+          </ul>
+        </section>
+
+        <!-- 區塊六：語言能力 (Languages，還原 2 欄 5 顆圓點指示器) -->
+        <section id="languages" class="scroll-mt-20">
+          <h2 class="section-bar">語言能力</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-y-3.5 md:gap-x-12 text-[0.93rem] text-[#2b2b2b]">
+
+            <!-- 語言 1 -->
+            <div class="flex items-center justify-between">
+              <span>繁體中文（母語）</span>
+              <div class="flex items-center gap-1.5" aria-label="熟練度 5 分滿分">
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+              </div>
+            </div>
+
+            <!-- 語言 2 -->
+            <div class="flex items-center justify-between">
+              <span>英文（商務流利 / TOEIC 935）</span>
+              <div class="flex items-center gap-1.5" aria-label="熟練度 4 分（滿分 5 分）">
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-empty w-2.5 h-2.5 rounded-full bg-[#d4d3cf]"></span>
+              </div>
+            </div>
+
+            <!-- 語言 3 -->
+            <div class="flex items-center justify-between">
+              <span>日文（日常溝通 / JLPT N2）</span>
+              <div class="flex items-center gap-1.5" aria-label="熟練度 3 分（滿分 5 分）">
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-empty w-2.5 h-2.5 rounded-full bg-[#d4d3cf]"></span>
+                <span class="dot-empty w-2.5 h-2.5 rounded-full bg-[#d4d3cf]"></span>
+              </div>
+            </div>
+
+            <!-- 語言 4 -->
+            <div class="flex items-center justify-between">
+              <span>臺語（日常流利）</span>
+              <div class="flex items-center gap-1.5" aria-label="熟練度 4 分（滿分 5 分）">
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-filled w-2.5 h-2.5 rounded-full bg-[#444444]"></span>
+                <span class="dot-empty w-2.5 h-2.5 rounded-full bg-[#d4d3cf]"></span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 區塊七：聯絡區 (Contact) -->
+        <section id="contact" class="scroll-mt-20">
+          <h2 class="section-bar">聯絡方式</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- 左側：聯絡資訊卡片與一鍵複製 -->
+            <div class="md:col-span-5 bg-[#f9f9f7] border border-[#e9e8e5] rounded-md p-5 space-y-4">
+              <div>
+                <h3 class="font-bold text-base text-[#2b2b2b] mb-1">歡迎交流與合作洽談</h3>
+                <p class="text-sm text-[#5a5a5a] leading-relaxed">
+                  若您有數位產品規劃、商業開發合作或職缺面談邀約，歡迎透過右側表單留言，或直接複製下方信箱與我聯繫。
+                </p>
+              </div>
+
+              <div class="space-y-2.5 text-sm text-[#3a3a3a] pt-1 border-t border-[#e9e8e5]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate font-medium">chiaying.lin@example.com</span>
+                  <button
+                    type="button"
+                    class="no-print copy-email-trigger shrink-0 px-2.5 py-1 rounded border border-[#d4d3cf] bg-white text-xs text-[#2b2b2b] hover:bg-[#2b2b2b] hover:text-white transition cursor-pointer"
+                    data-email="chiaying.lin@example.com"
+                  >
+                    複製 Email
+                  </button>
+                </div>
+                <p class="text-[#5a5a5a]">電話：+886 912-345-678</p>
+                <p class="text-[#5a5a5a]">地點：台北市，台灣（支援遠端與混合辦公）</p>
+              </div>
+            </div>
+
+            <!-- 右側：純前端聯絡表單（列印時隱藏） -->
+            <div class="no-print md:col-span-7">
+              <form id="contactForm" class="space-y-3.5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="senderName" class="block text-xs font-semibold text-[#444444] mb-1">您的姓名 <span class="text-[#8a5a5a]">*</span></label>
+                    <input
+                      type="text"
+                      id="senderName"
+                      name="senderName"
+                      required
+                      placeholder="例如：王小明"
+                      class="w-full px-3 py-2 text-sm rounded border border-[#d8d7d3] bg-white text-[#2b2b2b] focus:outline-none focus:border-[#2b2b2b] transition"
+                    >
+                    <p class="field-error hidden text-xs text-[#a94442] mt-1"></p>
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-semibold text-[#444444] mb-1">電子信箱 <span class="text-[#8a5a5a]">*</span></label>
+                    <input
+                      type="email"
+                      id="senderEmail"
+                      name="senderEmail"
+                      required
+                      placeholder="name@company.com"
+                      class="w-full px-3 py-2 text-sm rounded border border-[#d8d7d3] bg-white text-[#2b2b2b] focus:outline-none focus:border-[#2b2b2b] transition"
+                    >
+                    <p class="field-error hidden text-xs text-[#a94442] mt-1"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="mailSubject" class="block text-xs font-semibold text-[#444444] mb-1">主旨 <span class="text-[#8a5a5a]">*</span></label>
+                  <input
+                    type="text"
+                    id="mailSubject"
+                    name="mailSubject"
+                    required
+                    placeholder="例如：面試邀約 / 專案合作討論"
+                    class="w-full px-3 py-2 text-sm rounded border border-[#d8d7d3] bg-white text-[#2b2b2b] focus:outline-none focus:border-[#2b2b2b] transition"
+                  >
+                  <p class="field-error hidden text-xs text-[#a94442] mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="mailMessage" class="block text-xs font-semibold text-[#444444] mb-1">訊息內容 <span class="text-[#8a5a5a]">*</span></label>
+                  <textarea
+                    id="mailMessage"
+                    name="mailMessage"
+                    rows="3"
+                    required
+                    placeholder="請輸入您想討論的內容..."
+                    class="w-full px-3 py-2 text-sm rounded border border-[#d8d7d3] bg-white text-[#2b2b2b] focus:outline-none focus:border-[#2b2b2b] transition resize-y"
+                  ></textarea>
+                  <p class="field-error hidden text-xs text-[#a94442] mt-1"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="px-5 py-2 rounded-md bg-[#2b2b2b] text-white text-sm font-medium hover:bg-[#444444] active:scale-[0.98] transition cursor-pointer"
+                  >
+                    送出訊息
+                  </button>
+                  <span class="text-xs text-[#5a5a5a]">純前端驗證，送出後可一鍵開啟郵件軟體</span>
+                </div>
+              </form>
+
+              <!-- 送出後的確認回饋區塊 -->
+              <div id="formSuccessBox" class="hidden mt-4 p-4 rounded-md bg-[#f3f3f2] border border-[#d8d7d3] text-sm text-[#2b2b2b] space-y-2.5">
+                <div class="flex items-start gap-2">
+                  <svg class="w-5 h-5 text-[#2b2b2b] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <div>
+                    <p class="font-bold">訊息已準備完成！</p>
+                    <p class="text-xs text-[#5a5a5a] mt-0.5">
+                      本頁為純靜態履歷（無後端伺服器），您可以直接點擊下方按鈕透過預設郵件軟體寄出，或重新填寫。
+                    </p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a id="mailtoFallbackLink" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#2b2b2b] text-white text-xs hover:bg-[#444444] transition">
+                    以郵件軟體開啟並寄送
+                  </a>
+                  <button type="button" id="resetFormBtn" class="px-3 py-1.5 rounded border border-[#d4d3cf] bg-white text-xs text-[#444444] hover:border-[#2b2b2b] transition cursor-pointer">
+                    再寫一封
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- 頁尾版權（列印隱藏） -->
+  <footer class="no-print text-center py-6 text-xs text-[#7a7a7a]">
+    © 2026 林佳穎 Chia-Ying Lin．極簡編輯風個人履歷
+  </footer>
+
+  <!-- =========================================
+       作品詳情 Modal 彈窗（列印隱藏）
+       ========================================= -->
+  <div id="projectModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- 遮罩 -->
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-[#2b2b2b]/50 backdrop-blur-[2px] opacity-0"></div>
+
+    <!-- 彈窗主體 -->
+    <div id="modalPanel" class="modal-panel relative z-10 w-full max-w-xl bg-white rounded-md shadow-2xl overflow-hidden opacity-0 scale-95 max-h-[90vh] flex flex-col">
+      <!-- 頂部封面與關閉按鈕 -->
+      <div class="relative bg-[#e9e8e5] h-40 flex items-center justify-center overflow-hidden shrink-0">
+        <div id="modalSvgCover" class="w-full h-full flex items-center justify-center"></div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#2b2b2b] flex items-center justify-center hover:bg-white shadow-sm transition cursor-pointer"
+          aria-label="關閉視窗"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 彈窗內容 -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <span id="modalCategory" class="inline-block px-2.5 py-0.5 rounded bg-[#f3f3f2] text-xs font-medium text-[#5a5a5a] mb-2"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-[#2b2b2b]"></h3>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-[#5a5a5a] mb-1">專案背景</h4>
+          <p id="modalBackground" class="text-sm text-[#3a3a3a] leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-[#5a5a5a] mb-1">執行亮點</h4>
+          <ul id="modalHighlights" class="editorial-list text-sm text-[#3a3a3a]"></ul>
+        </div>
+
+        <div class="bg-[#f9f9f7] border border-[#e9e8e5] rounded p-3.5">
+          <h4 class="text-xs font-bold tracking-wider uppercase text-[#5a5a5a] mb-1">關鍵成果指標</h4>
+          <p id="modalMetrics" class="text-sm font-semibold text-[#2b2b2b]"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-[#5a5a5a] mb-1.5">使用工具與方法</h4>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       輕量提示 Toast（列印隱藏）
+       ========================================= -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md bg-[#2b2b2b] text-white text-sm shadow-lg opacity-0 pointer-events-none translate-y-2">
+    已複製到剪貼簿
+  </div>
+
+  <!-- =========================================
+       純前端互動腳本
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------
+         1. 作品集資料與極簡幾何 SVG 封面
+         ----------------------------------------- */
+      const projectsData = [
+        {
+          id: 'p1',
+          title: '企業級 B2B 續約預測與客戶健康度模型',
+          category: '數據分析',
+          summary: '整合產品使用頻率與客服工單數據，提前 60 天辨識高流失風險客戶並啟動介入流程。',
+          background: '隨著訂閱客戶數突破 300 家，傳統仰賴人工回訪的方式無法即時察覺潛在流失風險，導致季度續約率波動。',
+          highlights: [
+            '定義 5 項核心產品活躍指標，建立自動化客戶健康度評分（Health Score）。',
+            '串接 CRM 告警機制，當客戶分數低於門檻時自動指派客戶成功經理跟進。',
+            '每季召開跨部門復盤會議，將流失原因回饋至產品路線圖。'
+          ],
+          metrics: '年度客戶續約率由 83% 提升至 92%，高風險帳戶挽回率達 41%。',
+          tags: ['SQL', 'Looker Studio', 'CRM 自動化', '留存分析'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <line x1="36" y1="108" x2="244" y2="108" stroke="#c8c7c2" stroke-width="1.5"/>
+              <rect x="52" y="72" width="24" height="36" rx="2" fill="#d4d3cf"/>
+              <rect x="92" y="56" width="24" height="52" rx="2" fill="#bdbbb5"/>
+              <rect x="132" y="64" width="24" height="44" rx="2" fill="#d4d3cf"/>
+              <rect x="172" y="40" width="24" height="68" rx="2" fill="#7c7a74"/>
+              <rect x="212" y="28" width="24" height="80" rx="2" fill="#444444"/>
+              <path d="M64 62 L104 46 L144 52 L184 32 L224 22" stroke="#2b2b2b" stroke-width="1.8" stroke-dasharray="3 3"/>
+            </svg>`
+        },
+        {
+          id: 'p2',
+          title: '零售連鎖數位會員方案商業化推進',
+          category: '策略規劃',
+          summary: '針對中大型零售品牌重新設計分層定價與導入模組，成功打開新興產業市場。',
+          background: '既有單一授權方案對中大型連鎖門市缺乏彈性，導致提案階段常因初期導入成本過高而卡關。',
+          highlights: [
+            '訪談 18 位潛在企業決策者，重構「基礎版／成長版／旗艦版」三層定價架構。',
+            '製作標準化 ROI 試算工具，協助業務團隊在首次會議即能呈現投資回收期。',
+            '與合作夥伴推出聯合導入包，降低客戶 IT 整合門檻。'
+          ],
+          metrics: '上線 6 個月內新增 26 家連鎖品牌簽約，平均客單價（ACV）成長 22%。',
+          tags: ['定價策略', '市場研究', 'ROI 建模', '商業提案'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <circle cx="105" cy="70" r="36" stroke="#7c7a74" stroke-width="1.5" fill="#e5e4e0"/>
+              <circle cx="155" cy="70" r="36" stroke="#444444" stroke-width="1.5" fill="#d8d7d3" fill-opacity="0.65"/>
+              <circle cx="130" cy="70" r="10" fill="#2b2b2b"/>
+              <line x1="40" y1="115" x2="240" y2="115" stroke="#cfceca" stroke-width="1"/>
+            </svg>`
+        },
+        {
+          id: 'p3',
+          title: '自助式企業試用與 Onboarding 流程改版',
+          category: '數位專案',
+          summary: '重塑產品免費試用註冊與首週引導體驗，大幅縮短客戶首次體驗核心價值的時間。',
+          background: '原本試用申請需人工審核並等待 2 個工作天，導致超過 45% 的潛在客戶在開通前即失去興趣。',
+          highlights: [
+            '與產品設計及工程團隊協作，推出 3 分鐘自助開通流程與互動式範本資料。',
+            '設計關鍵行為觸發信件，依使用者進度提供精準操作指南。',
+            '透過 A/B 測試優化註冊表單欄位，將表單填寫完成率提升 31%。'
+          ],
+          metrics: '試用轉付費轉換率提升 18%，首次核心功能啟動時間（TTV）縮短 65%。',
+          tags: ['產品規劃', 'Onboarding', 'A/B 測試', '跨部門協作'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <rect x="44" y="28" width="192" height="84" rx="4" fill="#ffffff" stroke="#c8c7c2" stroke-width="1.5"/>
+              <line x1="44" y1="46" x2="236" y2="46" stroke="#e5e4e0" stroke-width="1.5"/>
+              <circle cx="56" cy="37" r="2.5" fill="#bdbbb5"/>
+              <circle cx="66" cy="37" r="2.5" fill="#bdbbb5"/>
+              <rect x="60" y="60" width="76" height="8" rx="2" fill="#444444"/>
+              <rect x="60" y="76" width="110" height="6" rx="2" fill="#d4d3cf"/>
+              <rect x="60" y="88" width="88" height="6" rx="2" fill="#d4d3cf"/>
+              <rect x="184" y="60" width="36" height="36" rx="3" fill="#e9e8e5" stroke="#7c7a74" stroke-width="1.2"/>
+            </svg>`
+        },
+        {
+          id: 'p4',
+          title: '跨區業務漏斗儀表板與週報自動化',
+          category: '數據分析',
+          summary: '統一北中南三區商機階段定義，打造即時視覺化業績儀表板，減少人工彙整工時。',
+          background: '各區業務使用不同試算表管理名單，每週需耗費超過 12 小時人工整理報表，且預測準確度偏低。',
+          highlights: [
+            '重新定義 6 個標準化商機階段與推進條件，落實 CRM 欄位規範。',
+            '建置即時漏斗轉化與成交週期儀表板，讓管理層隨時掌握各區業績落差。',
+            '導入每週自動化摘要推送，提升早會討論效率。'
+          ],
+          metrics: '每週報表製作工時減少 85%，季度營收預測誤差率收斂至 ±5% 以內。',
+          tags: ['商業智慧', 'CRM 規範', '儀表板設計', '流程優化'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <polygon points="56,30 224,30 198,58 82,58" fill="#444444"/>
+              <polygon points="86,64 194,64 174,88 106,88" fill="#8f8d87"/>
+              <polygon points="110,94 170,94 156,114 124,114" fill="#c8c7c2"/>
+            </svg>`
+        },
+        {
+          id: 'p5',
+          title: '年度企業客戶高峰會與生態系夥伴計畫',
+          category: '策略規劃',
+          summary: '策劃年度 B2B 旗艦論壇與系統整合商夥伴分潤制度，拓展間接銷售通路。',
+          background: '為降低對單一直銷團隊的依賴，需建立具備品牌影響力的產業交流平台並招募在地系統整合商（SI）。',
+          highlights: [
+            '統籌年度 250 人規模企業論壇，邀請 5 位指標客戶分享數位轉型實戰案例。',
+            '制定夥伴分級制度、教育訓練教材與聯合行銷補助規範。',
+            '建立商機登錄與防衝突機制，確保直銷與通路團隊良性互補。'
+          ],
+          metrics: '單場活動創造逾 60 筆高意向企業商機，年度通路貢獻營收占比提升至 19%。',
+          tags: ['通路策略', '品牌活動', '夥伴經營', 'B2B 行銷'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <line x1="140" y1="70" x2="78" y2="42" stroke="#9e9c96" stroke-width="1.5"/>
+              <line x1="140" y1="70" x2="202" y2="42" stroke="#9e9c96" stroke-width="1.5"/>
+              <line x1="140" y1="70" x2="84" y2="104" stroke="#9e9c96" stroke-width="1.5"/>
+              <line x1="140" y1="70" x2="196" y2="104" stroke="#9e9c96" stroke-width="1.5"/>
+              <circle cx="140" cy="70" r="14" fill="#2b2b2b"/>
+              <circle cx="78" cy="42" r="8" fill="#8f8d87"/>
+              <circle cx="202" cy="42" r="8" fill="#8f8d87"/>
+              <circle cx="84" cy="104" r="8" fill="#bdbbb5"/>
+              <circle cx="196" cy="104" r="8" fill="#bdbbb5"/>
+            </svg>`
+        },
+        {
+          id: 'p6',
+          title: '知識庫與客服工單分流系統建置',
+          category: '數位專案',
+          summary: '梳理高頻客戶問題並導入智慧分類表單，減輕一線客服負擔並加速技術問題排解。',
+          background: '隨著產品功能擴充，客服信箱湧入大量重複性操作詢問，壓縮團隊處理高優先級技術案件的時間。',
+          highlights: [
+            '盤點過去半年 1,200 筆工單，撰寫 45 篇結構化圖文教學與常見問題指南。',
+            '於提單頁面加入關鍵字即時推薦文章功能，引導使用者自助排除問題。',
+            '建立問題嚴重度分級（SLA），自動將緊急案件派送至對應工程窗口。'
+          ],
+          metrics: '重複性基礎工單量下降 38%，平均首次回覆時間縮短至 1.5 小時以內。',
+          tags: ['知識管理', '服務設計', 'SLA 規範', '客戶體驗'],
+          svg: `
+            <svg viewBox="0 0 280 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="140" fill="#efeeeb"/>
+              <rect x="64" y="26" width="152" height="22" rx="3" fill="#ffffff" stroke="#bdbbb5" stroke-width="1.2"/>
+              <rect x="64" y="58" width="152" height="22" rx="3" fill="#ffffff" stroke="#7c7a74" stroke-width="1.2"/>
+              <rect x="64" y="90" width="152" height="22" rx="3" fill="#444444"/>
+              <circle cx="78" cy="37" r="3" fill="#bdbbb5"/>
+              <circle cx="78" cy="69" r="3" fill="#7c7a74"/>
+              <circle cx="78" cy="101" r="3" fill="#ffffff"/>
+              <line x1="90" y1="37" x2="188" y2="37" stroke="#d4d3cf" stroke-width="2" stroke-linecap="round"/>
+              <line x1="90" y1="69" x2="172" y2="69" stroke="#a8a6a0" stroke-width="2" stroke-linecap="round"/>
+              <line x1="90" y1="101" x2="160" y2="101" stroke="#e9e8e5" stroke-width="2" stroke-linecap="round"/>
+            </svg>`
+        }
+      ];
+
+      /* -----------------------------------------
+         2. 通用 Toast 提示工具
+         ----------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        }, 2600);
+      }
+
+      /* -----------------------------------------
+         3. 一鍵複製 Email（相容 iFrame 與現代瀏覽器）
+         ----------------------------------------- */
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const success = document.execCommand('copy');
+          document.body.removeChild(textarea);
+
+          if (success) {
+            showToast(`已複製 Email：${text}`);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast(`已複製 Email：${text}`);
+            });
+          }
+        } catch (err) {
+          showToast('複製失敗，請手動選取複製');
+        }
+      }
+
+      document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.getAttribute('data-email');
+          if (email) copyTextToClipboard(email);
+        });
+      });
+
+      /* -----------------------------------------
+         4. 導覽列：列印按鈕與手機版選單
+         ----------------------------------------- */
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* -----------------------------------------
+         5. 本地頭像上傳預覽（純前端 FileReader）
+         ----------------------------------------- */
+      const avatarInput = document.getElementById('avatarInput');
+      const avatarPreview = document.getElementById('avatarPreview');
+      const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+
+      if (avatarInput && avatarPreview && avatarPlaceholder) {
+        avatarInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          if (!file.type.startsWith('image/')) {
+            showToast('請選擇圖片檔案（JPG、PNG 等）');
+            return;
+          }
+
+          try {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              avatarPreview.src = event.target.result;
+              avatarPreview.classList.remove('hidden');
+              avatarPlaceholder.classList.add('hidden');
+              showToast('已更新本地端頭像預覽');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            showToast('讀取圖片失敗，請稍後再試');
+          }
+        });
+      }
+
+      /* -----------------------------------------
+         6. 作品集卡片渲染與分類篩選
+         ----------------------------------------- */
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filterCategory) {
+        if (!projectsGrid) return;
+        const filtered = filterCategory === 'all'
+          ? projectsData
+          : projectsData.filter((p) => p.category === filterCategory);
+
+        projectsGrid.innerHTML = filtered.map((project) => `
+          <article
+            class="project-card bg-white border border-[#e5e4e0] rounded-md overflow-hidden flex flex-col cursor-pointer"
+            data-project-id="${project.id}"
+            tabindex="0"
+            role="button"
+            aria-label="查看作品詳情：${project.title}"
+          >
+            <div class="h-32 bg-[#efeeeb] overflow-hidden border-b border-[#e9e8e5]">
+              ${project.svg}
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[0.72rem] px-2 py-0.5 rounded bg-[#f3f3f2] text-[#5a5a5a] font-medium">
+                  ${project.category}
+                </span>
+              </div>
+              <h3 class="font-bold text-[0.95rem] text-[#2b2b2b] leading-snug mb-1.5">
+                ${project.title}
+              </h3>
+              <p class="text-xs text-[#5a5a5a] leading-relaxed mb-3 flex-1">
+                ${project.summary}
+              </p>
+              <div class="flex flex-wrap gap-1 mb-3">
+                ${project.tags.slice(0, 3).map((tag) => `
+                  <span class="text-[0.68rem] px-2 py-0.5 rounded border border-[#e5e4e0] text-[#5a5a5a]">${tag}</span>
+                `).join('')}
+              </div>
+              <div class="no-print pt-2 border-t border-[#f0efec] flex items-center justify-between text-xs font-semibold text-[#2b2b2b]">
+                <span>查看詳情</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        // 綁定卡片點擊與鍵盤 Enter 開啟 Modal
+        projectsGrid.querySelectorAll('.project-card').forEach((card) => {
+          const openHandler = () => {
+            const id = card.getAttribute('data-project-id');
+            const found = projectsData.find((p) => p.id === id);
+            if (found) openProjectModal(found);
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-[#2b2b2b]', 'text-white', 'border-[#2b2b2b]');
+            b.classList.add('bg-white', 'text-[#5a5a5a]', 'border-[#d8d7d3]');
+          });
+          btn.classList.add('active', 'bg-[#2b2b2b]', 'text-white', 'border-[#2b2b2b]');
+          btn.classList.remove('bg-white', 'text-[#5a5a5a]', 'border-[#d8d7d3]');
+
+          const category = btn.getAttribute('data-filter');
+          renderProjects(category);
+        });
+      });
+
+      /* -----------------------------------------
+         7. 作品詳情 Modal 控制
+         ----------------------------------------- */
+      const projectModal = document.getElementById('projectModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalPanel = document.getElementById('modalPanel');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openProjectModal(project) {
+        if (!projectModal) return;
+        document.getElementById('modalSvgCover').innerHTML = project.svg;
+        document.getElementById('modalCategory').textContent = project.category;
+        document.getElementById('modalTitle').textContent = project.title;
+        document.getElementById('modalBackground').textContent = project.background;
+        document.getElementById('modalMetrics').textContent = project.metrics;
+
+        document.getElementById('modalHighlights').innerHTML = project.highlights
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+
+        document.getElementById('modalTags').innerHTML = project.tags
+          .map((tag) => `<span class="text-xs px-2.5 py-0.5 rounded bg-[#f3f3f2] text-[#444444]">${tag}</span>`)
+          .join('');
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+          modalBackdrop.classList.remove('opacity-0');
+          modalBackdrop.classList.add('opacity-100');
+          modalPanel.classList.remove('opacity-0', 'scale-95');
+          modalPanel.classList.add('opacity-100', 'scale-100');
+        });
+      }
+
+      function closeProjectModal() {
+        if (!projectModal || projectModal.classList.contains('hidden')) return;
+        modalBackdrop.classList.remove('opacity-100');
+        modalBackdrop.classList.add('opacity-0');
+        modalPanel.classList.remove('opacity-100', 'scale-100');
+        modalPanel.classList.add('opacity-0', 'scale-95');
+
+        setTimeout(() => {
+          projectModal.classList.add('hidden');
+          projectModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }, 200);
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      /* -----------------------------------------
+         8. 純前端聯絡表單驗證與 mailto 備選
+         ----------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formSuccessBox = document.getElementById('formSuccessBox');
+      const mailtoFallbackLink = document.getElementById('mailtoFallbackLink');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      function setFieldError(inputEl, message) {
+        const errEl = inputEl.parentElement.querySelector('.field-error');
+        if (!errEl) return;
+        if (message) {
+          errEl.textContent = message;
+          errEl.classList.remove('hidden');
+          inputEl.classList.add('border-[#a94442]');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+          inputEl.classList.remove('border-[#a94442]');
+        }
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('senderName');
+          const emailInput = document.getElementById('senderEmail');
+          const subjectInput = document.getElementById('mailSubject');
+          const messageInput = document.getElementById('mailMessage');
+
+          let isValid = true;
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!nameInput.value.trim()) {
+            setFieldError(nameInput, '請輸入您的姓名');
+            isValid = false;
+          } else {
+            setFieldError(nameInput, '');
+          }
+
+          if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+            setFieldError(emailInput, '請輸入有效的電子信箱格式');
+            isValid = false;
+          } else {
+            setFieldError(emailInput, '');
+          }
+
+          if (!subjectInput.value.trim()) {
+            setFieldError(subjectInput, '請輸入主旨');
+            isValid = false;
+          } else {
+            setFieldError(subjectInput, '');
+          }
+
+          if (!messageInput.value.trim()) {
+            setFieldError(messageInput, '請輸入訊息內容');
+            isValid = false;
+          } else {
+            setFieldError(messageInput, '');
+          }
+
+          if (!isValid) return;
+
+          // 組合 mailto 連結供使用者一鍵開啟郵件軟體
+          const targetEmail = 'chiaying.lin@example.com';
+          const mailSubject = encodeURIComponent(subjectInput.value.trim());
+          const mailBody = encodeURIComponent(
+            `寄件人：${nameInput.value.trim()} (${emailInput.value.trim()})\n\n${messageInput.value.trim()}`
+          );
+          mailtoFallbackLink.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
+
+          contactForm.classList.add('hidden');
+          formSuccessBox.classList.remove('hidden');
+          showToast('訊息已驗證並準備完成');
+        });
+      }
+
+      if (resetFormBtn && contactForm && formSuccessBox) {
+        resetFormBtn.addEventListener('click', () => {
+          contactForm.reset();
+          formSuccessBox.classList.add('hidden');
+          contactForm.classList.remove('hidden');
+        });
+      }
+
+      // 初始化渲染全部作品卡片
+      renderProjects('all');
+    })();
+  </script>
+</body>
+</html>
